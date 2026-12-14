@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>九州旅行手帳</title>
+<meta name="claude:search" content="九州・福岡親子自由行2026的日系繪本風旅行手帳網頁：六天行程時間軸、航班住宿、預約與行李清單、行李重量、Wh換算、記帳與日文對照。類似互動旅遊手札或行程App。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{--w:#FFFCF6;--k:#3E3A39;--c:#F2A497;--y:#F6D27A;--b:#A8D3E6;--g:#B9DAA5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--w);color:var(--k);font:16px/1.6 Huninn,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--w);border-bottom:3px solid var(--k);display:flex;align-items:center;gap:8px;padding:6px 10px;flex-wrap:wrap}
+header b{font-size:18px}nav{display:flex;gap:6px;overflow-x:auto;flex:1;padding:2px}
+nav button,.btn{font:inherit;color:var(--k);background:var(--w);border:3px solid var(--k);border-radius:16px;padding:6px 12px;min-height:44px;white-space:nowrap;cursor:pointer;transition:transform .15s}
+nav button.on{background:var(--y)}.btn:active,nav button:active{transform:scale(.94)}
+main{max-width:900px;margin:0 auto;padding:14px}
+.card{background:var(--w);border:3px solid var(--k);border-radius:22px;padding:14px;margin:14px 0;box-shadow:4px 4px 0 var(--k)}
+.y{background:var(--y)}.b{background:var(--b)}.g{background:var(--g)}.c{background:var(--c)}.wh{background:var(--w)}
+.tag{display:inline-block;border:2px solid var(--k);border-radius:12px;padding:0 8px;font-size:13px;margin:2px 4px 2px 0}
+h1,h2,h3{margin:.3em 0}h1{font-size:30px}h2{font-size:22px}
+.grid{display:grid;gap:12px}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px}.tabs .btn.on{background:var(--c)}.pop{animation:pop .3s}
+.tl{border-left:3px solid var(--k);margin-left:46px;padding-left:14px;animation:fade .3s}
+.it{position:relative;margin:0 0 14px}.it time{position:absolute;left:-76px;top:2px;font-weight:bold;font-size:15px;width:58px;text-align:right}
+.it:before{content:"";position:absolute;left:-23px;top:6px;width:14px;height:14px;border:3px solid var(--k);border-radius:50%;background:var(--y)}
+.it.dn:before{background:var(--g)}.it.dn .box{opacity:.75}
+.box{border:3px solid var(--k);border-radius:18px;padding:10px;background:var(--w)}
+.bar{border:3px solid var(--k);border-radius:14px;height:22px;overflow:hidden;background:var(--w)}.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+input,select,textarea{font:inherit;color:var(--k);background:var(--w);border:2px solid var(--k);border-radius:12px;padding:4px 8px;min-height:40px;max-width:100%}
+input[type=checkbox]{width:28px;height:28px;min-height:0;accent-color:#7fb069;flex:none}
+.row{display:flex;gap:6px;align-items:center;margin:4px 0}.row .nm{flex:1;min-width:0}.q{width:64px}
+.mc{font-family:monospace;background:var(--b);border:2px solid var(--k);border-radius:10px;padding:2px 8px}
+summary{cursor:pointer;font-weight:bold;min-height:44px;display:flex;align-items:center}
+.fl{animation:fl 4s ease-in-out infinite}.dr{animation:dr 12s linear infinite}.sn{animation:sn 5s linear infinite}.tw{animation:tw 2s infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}@keyframes dr{50%{transform:translateX(14px)}}@keyframes sn{to{transform:translateY(30px);opacity:0}}@keyframes tw{50%{opacity:.3}}
+@keyframes pop{50%{transform:scale(1.12)}}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+body.rm *,body.rm *:before{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--k);color:var(--w);padding:8px 16px;border-radius:16px;display:none;z-index:20}
+a{color:var(--k)}.sm{font-size:14px}table{border-collapse:collapse;width:100%}td,th{border:2px solid var(--k);padding:4px 6px}
+@media print{header,.btn,nav,#toast{display:none!important}.card{box-shadow:none}}
+</style></head><body>
+<header><svg width="34" height="34" viewBox="0 0 34 34"><rect x="5" y="9" width="24" height="20" rx="6" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/><path d="M12 9V5h10v4" fill="none" stroke="#3E3A39" stroke-width="3"/></svg><b>九州旅行手帳</b><nav id="nav"></nav></header>
+<main id="app"></main><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+let S={};try{S=JSON.parse(localStorage.getItem('kz'))||{}}catch(e){}
+const sv=()=>{try{localStorage.setItem('kz',JSON.stringify(S))}catch(e){}};
+const TC={飛機:'y',自駕:'b',電車:'b',步行:'g',用餐:'y',購物:'c',景點:'c',住宿:'g',休息:'g',必去:'c',需預約:'y',現場購票:'y',彈性行程:'wh',提醒:'c',待核對:'y'};
+const tags=t=>t.split(' ').filter(Boolean).map(x=>`<span class="tag ${TC[x]||'wh'}">${x}</span>`).join('');
+const mp=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const HOTEL='西鉄ホテル クルーム 博多祇園櫛田神社前';
+const D=[
+{d:'12/20 日',t:'出發福岡',s:'博多CROOM',tr:'飛機・Uber',w:'託運5件115kg／手提4件28kg；行動電源不可託運',e:'✈️🧳☁️',it:[
+['13:25','桃園機場第二航廈報到','飛機 提醒','CI116；09:00自家送機；起飛前3小時抵達'],
+['16:25','CI116起飛 TPE→FUK','飛機 必去','日本時間19:35抵達，飛行2小時10分'],
+['20:35','入境、領行李，Uber XL Van','自駕','前往博多飯店'],
+['21:30','入住博多CROOM','住宿','便利商店採買、早點休息；晚間營業餐廳待查','',HOTEL]]},
+{d:'12/21 一',t:'博多親子散策',s:'博多CROOM',tr:'步行・地下鐵',w:'營業時間、購票規定請現場/官網核對',e:'⛩️🎄🛍️',it:[
+['09:00','櫛田神社','景點 步行 必去','參拜拍照；飯店步行可達','','櫛田神社'],
+['10:00','博多阪急7樓','購物','母嬰用品、寶寶防踢被','','博多阪急'],
+['12:00','AMU Plaza午餐','用餐','もも焼き伴鳥','','AMU Plaza Hakata'],
+['14:00','福岡麵包超人兒童博物館','景點 必去 需預約','中洲川端站；確認是否需提前購票、尿布台與哺乳室','','福岡アンパンマンこどもミュージアム'],
+['17:30','水炊鍋晚餐','用餐 需預約','博多水炊きとり田 博多本店','','博多水炊き とり田 博多本店'],
+['18:30','博多車站聖誕市集＋LOPIA採買','購物 彈性行程','LOPIA分店與營業時間待確認']]},
+{d:'12/22 二',t:'自駕與黑川溫泉',s:'黑川やまびこ旅館',tr:'自駕約195km',w:'冬季山路：積雪結冰請勿冒險，先聯絡旅館',e:'🚗🦒♨️',it:[
+['07:00','早餐、博多退房','住宿','整理行李、叫車前往租車店'],
+['08:00','Toyota博多口店取車','自駕 提醒','確認雪胎、ETC、兒童座椅','','トヨタレンタカー 博多口店'],
+['10:15','九州自然動物園','景點 必去 現場購票','132km／純駕駛1h44（預留2h）；叢林巴士成人1,500円、3歲以下免費（待核對）；12:00離開','46 634 624*53','九州自然動物公園アフリカンサファリ'],
+['12:30','由布院停車場①＋午餐','自駕 用餐','16km／25分（預留30–40分）；停車費、步行時間待查','269 359 583*36','由布院 湯の坪街道 駐車場'],
+['12:30','由布院停車場②（備選）','自駕','視空位選擇；導航關鍵字不同','269 359 614*12','由布院 金鱗湖 駐車場'],
+['13:00','湯之坪街道・金鱗湖','景點 步行 彈性行程','推車友善路線待確認；15:45前離開'],
+['15:45','自駕前往黑川溫泉','自駕 提醒','47km／55分，山區道路'],
+['17:00','やまびこ旅館入住','住宿 必去','原訂18:00，建議提前；停車場、晚餐時間待確認','440 541 839*12','黒川温泉 やまびこ旅館']]},
+{d:'12/23 三',t:'阿蘇・熊本城',s:HOTEL,tr:'自駕約193km',w:'20:00前還車；18:25非駕駛者操作CI129劃位',e:'🌋🏯❄️',it:[
+['09:30','退房、前往阿蘇草千里','自駕','41km／57分；先確認天候與道路'],
+['10:30','草千里ヶ浜','景點 必去 彈性行程','積雪、結冰或封閉→取消，直接前往熊本；13:00前離開','256 456 865*17','草千里ヶ浜'],
+['13:00','自駕前往熊本城','自駕 休息','46km／1h16；寶寶午睡'],
+['15:00','熊本城（建議二之丸停車場）','景點 必去 現場購票','開放09–17，最後入園16:00、登閣16:30；16:30離開','29 489 019*31','熊本城 二の丸駐車場'],
+['16:00','城彩苑','購物 彈性行程','時間不足優先取消'],
+['16:30','自駕返福岡','自駕 提醒','106km／1h45；加油留收據'],
+['18:25','CI129劃位提醒','提醒','日本時間18:30滿48小時'],
+['19:30','Toyota博多口店還車','自駕 必去','最晚20:00；加滿油','','トヨタレンタカー 博多口店'],
+['20:30','入住博多CROOM','住宿','領取寄放行李','',HOTEL]]},
+{d:'12/24 四',t:'太宰府・天神平安夜',s:'博多CROOM',tr:'地下鐵・西鐵',w:'平安夜人潮多：晚餐現場排隊（にく屋 肉いち／博多牛まぶし 武蔵 天神店）',e:'🚃🍡🎄',it:[
+['09:00','七隈線→藥院→西鐵太宰府','電車','櫛田神社前→藥院→二日市→太宰府；車站編號、車資待核對'],
+['10:00','太宰府天滿宮・表參道','景點 必去','梅枝餅','','太宰府天満宮'],
+['13:00','返回天神、地下街購物','購物 電車','UNIQLO、藥妝、BicCamera、HOKA'],
+['16:00','咖啡廳休息、寶寶午睡','休息',''],
+['18:00','平安夜晚餐','用餐','現場排隊；備案另找4大1小餐廳'],
+['20:00','聖誕市集後返回飯店','休息 電車']]},
+{d:'12/25 五',t:'再見九州',s:'無住宿',tr:'Uber',w:'託運每件≤23kg；退房後寄放行李待確認',e:'🧳💛🏠',it:[
+['09:00','博多退房、寄放行李','住宿 提醒','寄放至14:00–14:30（待確認）'],
+['11:00','最後採買、午餐','購物 用餐','確認食品檢疫規定'],
+['14:30','叫車前往福岡機場','自駕','15:30抵達國際線航廈'],
+['15:30','CI129報到託運','飛機 必去','逐件秤重；行動電源放手提'],
+['18:30','CI129起飛 FUK→TPE','飛機 必去','臺灣時間20:10抵達；包車回新營']]}];
+const KT=[['2026-12-18T16:20+08:00','去程劃位提醒','臺灣'],['2026-12-18T16:25+08:00','CI116起飛前48小時','臺灣'],['2026-12-20T13:25+08:00','抵達桃園機場','臺灣'],['2026-12-20T16:25+08:00','CI116起飛','臺灣'],['2026-12-22T08:00+09:00','Toyota取車','日本'],['2026-12-22T12:00+09:00','離開動物園','日本'],['2026-12-22T15:45+09:00','離開由布院','日本'],['2026-12-22T17:00+09:00','抵達黑川溫泉','日本'],['2026-12-23T13:00+09:00','離開草千里','日本'],['2026-12-23T15:00+09:00','抵達熊本城','日本'],['2026-12-23T18:25+09:00','CI129劃位提醒','日本'],['2026-12-23T19:30+09:00','抵達租車門市（20:00最晚）','日本'],['2026-12-25T15:30+09:00','抵達福岡機場','日本'],['2026-12-25T18:30+09:00','CI129起飛','日本']];
+const BK=[['12/18','CI116劃位','待確認'],['12/20','博多CROOM第一段（已確認）','已預約'],['12/21','麵包超人博物館','待確認'],['12/22','Toyota租車（已確認）','已預約'],['12/22','動物園門票','現場購票'],['12/22','由布院停車／午餐','現場購票'],['12/22','黑川やまびこ旅館（已確認）','已預約'],['12/23','草千里停車場','現場購票'],['12/23','熊本城門票／停車','現場購票'],['12/23','CI129劃位','待預約'],['12/23','博多CROOM第二段（已確認）','已預約'],['12/24','平安夜晚餐','待確認'],['12/25','退房後寄放行李','待確認']];
+const PK={'證件文件':'5人護照,電子機票,登機證,博多飯店確認單(兩段),黑川旅館確認單,Toyota租車確認單,臺灣駕照正本,駕照日文譯本,Visit Japan Web QR,旅遊保險資料,護照電子備份,緊急聯絡人資料',
+'金錢支付':'日圓現金,新臺幣現金,信用卡,JCB卡(地鐵感應),零錢包,交通IC卡,確認海外刷卡/提款',
+'成人冬衣(每人)':'羽絨外套:1,發熱衣:4,長袖上衣:4,毛衣/刷毛:2,長褲:3,保暖內搭褲:2,內衣褲:7,襪子:7,睡衣:2,圍巾:1,毛帽:1,手套:1,防滑鞋:1,髒衣袋:2,暖暖包',
+'寶寶冬衣':'保暖外套:2,保暖內衣:6,長袖上衣:8,長褲:6,睡衣:3,防踢被(可日本買):1,襪子:8,毛帽:2,手套:2,圍脖:1,寶寶鞋:2,推車保暖毯:1,推車防風雨罩:1,圍兜:5,隨身備用衣:2',
+'寶寶飲食':'保久乳,奶粉(天數+1天備用),奶瓶:2,奶瓶刷,奶瓶清潔劑,保溫瓶,水杯/吸管杯,寶寶米餅,點心,兒童餐具,食物剪(託運),圍兜',
+'寶寶日用':'日用尿布(30–42片),過夜尿布,濕紙巾,乾濕兩用巾,尿布垃圾袋,屁屁膏,寶寶沐浴乳,寶寶乳液,寶寶牙刷牙膏,指甲剪(託運),安撫玩具,睡眠用品',
+'登機媽媽包':'尿布:8,小濕紙巾:1,尿布垃圾袋:3,寶寶備用衣:1,成人備用上衣:1,保久乳(1–2餐),點心米餅,水杯,保溫瓶,貼紙書:2,安撫奶嘴,常備藥品,面紙:2',
+'寶寶大型用品':'輕便摺疊推車,推車收納袋,推車掛鉤,嬰兒背巾,確認租車兒童座椅,確認飯店嬰兒床/床邊護欄,確認溫泉旅館幼童餐食寢具',
+'清潔保養':'牙刷牙膏,洗面乳,卸妝用品,化妝水乳液,防曬乳,護唇膏護手霜,隱形眼鏡與保養液,眼鏡,生理用品,100mL分裝瓶,1L透明密封袋',
+'藥品健康':'成人處方藥,幼童處方藥,成人退燒止痛藥,幼童適用退燒藥(依醫囑),腸胃藥,暈車用品(問藥師),吸鼻器,耳溫槍,OK繃,口罩,藥品原包裝說明',
+'電子用品':'手機,充電器線,行動電源(≤2個、≤100Wh、手提),多孔USB充電器,手機車用支架,相機記憶卡,耳機,eSIM,轉接插頭(100V)',
+'其他':'行李吊牌,行李秤,購物袋,摺疊旅行袋,壓縮袋,摺疊雨傘,暖暖包,離線Google Maps,日文翻譯APP',
+'黑川一晚專用袋':'一晚換洗衣物(大人),寶寶一晚衣物與尿布,盥洗用品,奶瓶奶粉,泡湯小毛巾,拖鞋/襪子'};
+const PR={'出發前一週':'確認護照效期,確認華航電子機票,確認5人行李額度,確認博多飯店兩段住宿,確認黑川旅館,確認租車訂單/雪胎/ETC/兒童座椅,確認駕照日文譯本,確認旅遊保險,完成Visit Japan Web,設定eSIM,兌換日圓,確認信用卡海外功能,確認機場交通,確認餐廳預約與購票規定,確認嬰幼兒餐點',
+'出發前一天':'行李打包完成,逐件秤手提(≤7kg)與託運(≤23kg),行動電源放手提,液體100mL/透明袋,護照,手機/行動電源充電,下載離線地圖,儲存訂單與QR Code,確認送機時間,查福岡與山區天氣,準備媽媽包,確認奶粉尿布',
+'出門前':'護照,手機,錢包信用卡,現金,駕照正本+譯本,行李箱,媽媽包,嬰兒推車,常備藥品,奶粉尿布,充電器與行動電源,家中電器門窗',
+'回程前一天':'確認CI129與座位,確認機場交通,確認退房與行李寄放,整理伴手禮,確認食品檢疫,逐件秤託運與手提,行動電源放手提,確認桃園返新營交通'};
+const PH=[['我們有4位大人及1位幼童。','大人4名と幼児1名です。'],['請問有兒童餐椅嗎？','子ども用の椅子はありますか？'],['請問可以使用嬰兒推車嗎？','ベビーカーで入れますか？'],['請問哪裡可以更換尿布？','おむつ替えの場所はどこですか？'],['請問有哺乳室嗎？','授乳室はありますか？'],['可以提供熱水泡奶嗎？','ミルク用のお湯をいただけますか？'],['請問有兒童餐嗎？','お子様メニューはありますか？'],['請問這個食物含有哪些成分？','この料理の材料を教えてください。'],['我們明天會再次入住，可以寄放行李到明天嗎？','明日また宿泊します。荷物を明日まで預かってもらえますか？'],['請問車輛有雪胎嗎？','この車はスタッドレスタイヤですか？'],['請問道路有積雪或結冰嗎？','道は積雪や凍結していますか？'],['請問附近有加油站嗎？','近くにガソリンスタンドはありますか？'],['寶寶身體不舒服。','子どもの具合が悪いです。'],['請問附近有兒科醫院嗎？','近くに小児科はありますか？'],['請問可以刷信用卡嗎？','クレジットカードは使えますか？'],['請問可以提供床邊護欄嗎？','ベッドガードを貸していただけますか？']];
+function init(){S.done=S.done||{};S.bk=S.bk||{};S.op=S.op||{};S.ex=S.ex||[];S.rate=S.rate||0.21;S.st=S.st||{};S.w=S.w||{out:[],ret:[]};
+S.pack=S.pack||mk(PK);S.pre=S.pre||mk(PR)}
+function mk(o){const r={};for(const k in o)r[k]=o[k].split(',').map(x=>{const[t,q]=x.split(':');return{t,q:q||'',d:0}});return r}
+init();
+let pg='home',day=0,only=false,wd='out',cf=0;
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));now.setHours(0,0,0,0);
+const dd=Math.round((new Date(2026,11,20)-now)/864e5);
+if(dd<=0&&dd>-6)day=-dd;
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+const pct=a=>a.length?Math.round(a.filter(x=>x.d).length/a.length*100):0;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',1600)}
+function cp(t){const f=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()};try{navigator.clipboard.writeText(t).catch(f)}catch(e){f()}toast('已複製：'+t)}
+function go(p){pg=p;render();window.scrollTo(0,0)}
+function ill(e,c){return`<svg viewBox="0 0 120 64" width="130" height="70"><rect x="2" y="2" width="116" height="60" rx="16" fill="${c}" stroke="#3E3A39" stroke-width="3"/><text x="60" y="42" font-size="28" text-anchor="middle">${e}</text></svg>`}
+const hero=`<svg viewBox="0 0 360 210" style="width:100%;border:3px solid #3E3A39;border-radius:22px;background:#A8D3E6"><g class="dr"><ellipse cx="60" cy="40" rx="30" ry="12" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/></g>
+<polygon points="0,150 80,70 150,150" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/><polygon points="110,150 220,55 330,150" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/><polygon points="200,76 220,55 240,76 220,70" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
+<rect x="0" y="148" width="360" height="62" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
+<g class="fl"><path d="M250 30h46l14-8 6 4-10 10 10 10-6 4-14-8h-46z" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></g>
+<path d="M30 150v-34M70 150v-34M22 116h56M26 126h48" stroke="#3E3A39" stroke-width="8" fill="none"/><path d="M22 116h56" stroke="#F2A497" stroke-width="5"/>
+<rect x="250" y="120" width="70" height="40" rx="8" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/><polygon points="244,120 285,96 326,120" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
+<g class="fl"><circle cx="270" cy="88" r="8" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/><circle cx="288" cy="80" r="6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/></g>
+<path d="M130 180l8-16h40l8 16z" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/><rect x="124" y="178" width="76" height="16" rx="8" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/><circle cx="145" cy="196" r="7" fill="#3E3A39"/><circle cx="182" cy="196" r="7" fill="#3E3A39"/>
+<polygon points="100,175 120,175 110,150" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/><rect x="214" y="170" width="22" height="22" rx="4" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
+<g fill="#3E3A39"><circle cx="290" cy="184" r="6"/><circle cx="304" cy="184" r="6"/><circle cx="318" cy="184" r="6"/><circle cx="332" cy="184" r="6"/><circle cx="310" cy="196" r="4"/></g>
+<g class="sn" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.5"><circle cx="100" cy="30" r="3"/><circle cx="170" cy="20" r="3"/><circle cx="330" cy="60" r="3"/></g><text class="tw" x="20" y="24" font-size="16">✦</text><text class="tw" x="200" y="26" font-size="14">★</text></svg>`;
+const cd=dd>0?`還有 <b style="font-size:34px">${dd}</b> 天出發`:now<=new Date(2026,11,25)?`旅程第 <b style="font-size:34px">${-dd+1}</b> 天`:'旅行圓滿結束 🎉';
+function dprog(i){const n=D[i].it.length;let c=0;for(let j=0;j<n;j++)if(S.done[i+'-'+j])c++;return[c,n]}
+const P={
+home(){const bk=BK.length,bd=BK.filter((_,i)=>S.bk[i]?.done).length;const pk=Object.values(S.pack).flat(),pe=Object.values(S.pre).flat();
+const tot=S.ex.reduce((a,e)=>a+(+e.j||0),0);
+return`${hero}<div class="card y" style="text-align:center"><div class="sm">KYUSHU FAMILY TRIP 2026</div><h1>九州・福岡親子自由行</h1><div>2026.12.20 – 2026.12.25・六天五夜</div><div>4位大人＋1位1歲10個月男童</div><div class="card wh" style="display:inline-block;padding:6px 16px;transform:rotate(-2deg)">${cd}</div></div>
+<div class="grid"><div class="card y"><h3>✈️ 去程 CI116・12/20</h3><b>TPE T2 16:25 → FUK 19:35</b><div class="sm">起降皆當地時間・飛行2h10｜13:25抵達機場<br>劃位提醒：12/18 臺灣16:20（48小時前16:25）<br>抵達航廈：訂位標示第一航廈，須核對國際線航廈</div></div>
+<div class="card b"><h3>✈️ 回程 CI129・12/25</h3><b>FUK 18:30 → TPE T2 20:10</b><div class="sm">起降皆當地時間・飛行2h40｜15:30抵達機場<br>劃位提醒：12/23 日本18:25（48小時前18:30）<br>須由非駕駛家人操作</div></div></div>
+<div class="card wh" onclick="go('more')" style="cursor:pointer"><h3>🧳 行李額度（已確認）</h3>託運 5件共115kg（每件≤23kg，含嬰兒1件）<br>手提 4件共28kg（每件≤7kg，56×36×23cm）<br>嬰兒無獨立手提額度・點此看重量管理</div>
+<h2>📖 每日行程</h2><div class="grid">${D.map((x,i)=>{const[c,n]=dprog(i);return`<div class="card" style="cursor:pointer;margin:6px 0" onclick="day=${i};go('days')">${ill(x.e,['#F6D27A','#F2A497','#A8D3E6','#B9DAA5','#F6D27A','#F2A497'][i])}<b> DAY ${i+1}・${x.d}</b><br>${x.t}<div class="sm">${c}/${n} 完成</div></div>`}).join('')}</div>
+<h2>🏠 住宿</h2>${stay()}
+<h2>⏰ 重要時間</h2><div class="card c">${KT.map(k=>`<div class="sm">${k[0].slice(5,10).replace('-','/')} ${k[0].slice(11,16)}（${k[2]}時間）${k[1]}</div>`).join('')}<button class="btn" onclick="ics()">📅 下載ICS行事曆</button><div class="sm">網頁無法保證關閉後仍通知；請匯入手機行事曆設定提醒。</div></div>
+<div class="grid"><div class="card g" onclick="go('book')">預約待辦 ${bd}/${bk}${bar(bd/bk*100)}</div><div class="card g" onclick="go('pre')">出發前清單 ${pct(pe)}%${bar(pct(pe))}</div><div class="card g" onclick="go('pack')">行李準備 ${pct(pk)}%${bar(pct(pk))}</div><div class="card y" onclick="go('more')">已記帳 ¥${tot.toLocaleString()}（約NT$${Math.round(tot*S.rate).toLocaleString()}）</div></div>`},
+days(){const x=D[day],[c,n]=dprog(day);
+return`<div class="tabs">${D.map((d,i)=>`<button class="btn ${i==day?'on pop':''}" onclick="day=${i};render()">DAY ${i+1}｜${d.d}</button>`).join('')}</div>
+<div class="card ${['y','c','b','g','y','c'][day]} pop" style="animation:fade .3s">${ill(x.e,'#FFFCF6')}<h2>DAY ${day+1}｜${x.d}・${x.t}</h2>🏠 ${x.s}　🚗 ${x.tr}<div class="card c" style="box-shadow:none;margin:8px 0 4px">❗ ${x.w}</div>完成 ${c}/${n}${bar(c/n*100)}</div>
+<div class="tl">${x.it.map((t,j)=>`<div class="it ${S.done[day+'-'+j]?'dn':''}"><time>${t[0]}</time><div class="box"><div class="row"><input type="checkbox" ${S.done[day+'-'+j]?'checked':''} onchange="S.done['${day}-${j}']=this.checked;sv();render()"><b>${t[1]}</b></div>${tags(t[2])}<div class="sm">${t[3]}</div>
+${t[4]?`<div class="row" style="flex-wrap:wrap"><span class="mc">Mapcode ${t[4]}</span><span class="tag y">待核對</span><button class="btn" onclick="cp('${t[4]}')">複製</button></div>`:''}
+${t[5]?`<a class="btn" style="display:inline-block;text-decoration:none;margin-top:4px;background:#A8D3E6" target="_blank" rel="noopener" href="${mp(t[5])}">📍 Google Maps</a>`:''}</div></div>`).join('')}</div>
+${day==2?'<div class="card b sm">Google Maps無法直接輸入Mapcode，請複製後輸入車用導航；按鈕為地名搜尋，由布院兩停車場使用不同關鍵字。備案：巴士售罄→自駕入園；道路積雪→提早離開、聯絡旅館，不走封閉道路。</div>':''}
+${day==3?'<div class="card b sm">備案：草千里積雪/封閉→取消直奔熊本；塞車→縮短熊本城、取消城彩苑，優先19:30前還車並提早聯絡租車公司。</div>':''}`},
+stay(){return`<h2>🏠 住宿</h2>${stay()}`},
+book(){const d=BK.filter((_,i)=>S.bk[i]?.done).length;
+return`<h2>📝 預約待辦</h2><div class="card y">已完成 ${d}／${BK.length}${bar(d/BK.length*100)}</div>${BK.map((b,i)=>{const s=S.bk[i]||{};return`<div class="card ${s.done?'g':''}" style="margin:8px 0"><div class="row"><input type="checkbox" ${s.done?'checked':''} onchange="bs(${i},'done',this.checked)"><b>${b[1]}</b></div><div class="sm">使用日期 ${b[0]}</div>
+<div class="row"><select onchange="bs(${i},'s',this.value)">${['已預約','待預約','現場購票','待確認','不適用'].map(o=>`<option ${(s.s||b[2])==o?'selected':''}>${o}</option>`).join('')}</select><input class="nm" placeholder="時間／編號／費用／備註" value="${esc(s.n)}" onchange="bs(${i},'n',this.value)"><label class="sm"><input type="checkbox" ${s.p?'checked':''} onchange="bs(${i},'p',this.checked)">已付款</label></div></div>`}).join('')}<div class="sm">住宿「已確認」不代表已付款，請自行勾選。</div>`},
+pre(){return LS('pre','出發前清單',0)},pack(){return LS('pack','行李清單',1)},
+more(){const a=S.w[wd];return`<h2>更多資訊</h2>
+<details class="card g" open><summary>🧳 行李重量管理</summary><div class="row"><button class="btn ${wd=='out'?'y':''}" onclick="wd='out';render()">去程</button><button class="btn ${wd=='ret'?'y':''}" onclick="wd='ret';render()">回程</button></div>
+${[...Array(5).keys()].map(i=>wb(a,i,23,i<4?'託運'+(i+1):'嬰兒託運')).join('')}${[...Array(4).keys()].map(i=>wb(a,5+i,7,'手提'+(i+1))).join('')}<div class="sm">逐件判斷，不可合併額度。嬰兒無手提額度；媽媽包算入成人額度。尺寸：手提56×36×23cm，個人隨身40×30×15cm，託運三邊和≤158cm。</div></details>
+<details class="card y"><summary>🔋 液體與行動電源</summary><p>液體每瓶≤100mL，每人1個≤1L透明密封袋；容器超過100mL即不符。嬰兒奶品與藥品須申報。<br>行動電源只能手提、每人≤2個、每個≤100Wh，飛行中不得使用或充電（請依2026/12華航公告再確認）。</p>
+<div class="row"><input id="mah" type="number" placeholder="mAh" oninput="wh()"><input id="vv" type="number" value="3.7" step=".1" oninput="wh()"><b id="whr">Wh</b></div></details>
+<details class="card b"><summary>🚗 自駕資訊</summary><p class="sm">Toyota博多口店・12/22 08:00取車～12/23 20:00還車・Noah 8人座・雪胎／ETC／兒童座椅已預約・費用44,770円・約388km。<br>攜帶臺灣駕照正本＋日文譯本、護照；靠左行駛；幼童須用兒童座椅；加滿油留收據；KEP等高速方案待查；行駛中禁止操作手機。</p><a href="https://www.nexco-west.co.jp/" target="_blank" rel="noopener">NEXCO西日本</a>・<a href="https://www.jartic.or.jp/" target="_blank" rel="noopener">JARTIC路況</a></details>
+<details class="card wh"><summary>❄️ 天氣與道路</summary><p>預報：<b>待更新</b>（尚未取得可靠資料，不自行產生）。<br><a href="https://www.jma.go.jp/" target="_blank" rel="noopener">日本氣象廳</a>・阿蘇／黑川道路監視器請查官方網站。</p></details>
+<details class="card c"><summary>🚨 緊急資訊</summary><p>警察110・消防救護119。旅館、租車、保險救援電話請填：<br><input class="nm" style="width:100%" placeholder="電話備忘" value="${esc(S.st.tel)}" onchange="S.st.tel=this.value;sv()"><br class="sm"><span class="sm">兒科、駐福岡辦事處、華航客服、護照／信用卡遺失處理：待查詢。</span></p></details>
+<details class="card y"><summary>🗣 常用日文</summary>${PH.map(p=>`<div class="row"><div class="nm"><div class="sm">${p[0]}</div><b>${p[1]}</b></div><button class="btn" onclick="cp('${p[1]}')">複製</button></div>`).join('')}</details>
+<details class="card g"><summary>💴 旅遊記帳</summary><div class="row">匯率 1円＝NT$<input class="q" type="number" step=".001" value="${S.rate}" onchange="S.rate=+this.value;sv();render()"></div>
+<div class="row" style="flex-wrap:wrap"><input id="ed" placeholder="項目"><select id="ec">${['機票','交通','租車','自駕','住宿','門票','餐飲','購物','其他'].map(o=>`<option>${o}</option>`).join('')}</select><input id="ej" class="q" type="number" placeholder="円"><button class="btn" onclick="ea()">新增</button></div>
+${S.ex.map((e,i)=>`<div class="row sm"><span class="nm">${esc(e.t)}（${e.c}）</span>¥${e.j}／NT$${Math.round(e.j*S.rate)}<button class="btn" onclick="S.ex.splice(${i},1);sv();render()">×</button></div>`).join('')}
+<b>合計 ¥${S.ex.reduce((a,e)=>a+(+e.j||0),0).toLocaleString()}</b> <button class="btn" onclick="csv()">匯出CSV</button></details>
+<details class="card wh"><summary>⚙️ 設定與備份</summary><label class="row"><input type="checkbox" ${S.rm?'checked':''} onchange="S.rm=this.checked;sv();document.body.classList.toggle('rm',S.rm)">減少動態效果</label>
+<p class="sm">資料只存在本裝置瀏覽器，不會跨裝置同步；請定期匯出備份。</p><button class="btn" onclick="ex()">匯出JSON</button> <input type="file" accept=".json" onchange="im(this)"><br><button class="btn c" onclick="rs()">${cf?'再按一次確認重設':'重設全部資料'}</button></details>`}};
+function stay(){const f=(k,l)=>`<input placeholder="${l}" value="${esc(S.st[k])}" onchange="S.st['${k}']=this.value;sv()">`;
+return`<div class="card g"><h3>西鉄ホテル クルーム 博多祇園櫛田神社前</h3><span class="tag">已確認</span><div>第一段 12/20–22（2晚）｜第二段 12/23–25（2晚）｜共4晚</div><div class="sm">最近站：櫛田神社前站。地址、電話、入退房時間、早餐、嬰兒床護欄：<b>待確認</b></div>
+<div class="row" style="flex-wrap:wrap">${f('h1','預約編號')}${f('h2','房型/房數')}${f('h3','費用')}</div><a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${mp(HOTEL)}">📍 導航</a> <a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(HOTEL+' 官方')}">官方網站</a></div>
+<div class="card g"><h3>黒川温泉 やまびこ旅館</h3><span class="tag">已確認</span><div>12/22入住–12/23退房（1晚）・建議17:00前抵達</div><div class="sm">Mapcode 440 541 839*12 <button class="btn" onclick="cp('440 541 839*12')">複製</button><span class="tag y">待核對</span><br>地址、電話、晚餐時間、家庭湯屋、幼童餐寢具、停車場：待確認</div>
+<div class="row" style="flex-wrap:wrap">${f('y1','預約編號')}${f('y2','房型/房數')}${f('y3','費用')}</div><a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${mp('黒川温泉 やまびこ旅館')}">📍 導航</a></div>`}
+function LS(o,title,q){const data=S[o],all=Object.values(data).flat(),keys=Object.keys(data);
+return`<h2>${title}</h2><div class="card y">共${all.length}項・已完成${all.filter(x=>x.d).length}・未完成${all.filter(x=>!x.d).length}<br><b>${pct(all)}%</b>${bar(pct(all))}<label class="row"><input type="checkbox" ${only?'checked':''} onchange="only=this.checked;render()">只顯示未完成</label></div>
+${keys.map((k,ci)=>{const a=data[k],p=pct(a);return`<details class="card ${['y','b','g','c'][ci%4]}" ${S.op[o+k]?'open':''} ontoggle="S.op['${o+k}']=this.open"><summary>${k}（${p}%）${p==100&&a.length?' ⭐準備完成！':''}</summary>${bar(p)}
+${a.map((x,i)=>only&&x.d?'':`<div class="row"><input type="checkbox" ${x.d?'checked':''} onchange="lt('${o}','${k}',${i},'d',this.checked)"><input class="nm" value="${esc(x.t)}" onchange="lt('${o}','${k}',${i},'t',this.value)">${q?`<input class="q" placeholder="數量" value="${esc(x.q)}" onchange="lt('${o}','${k}',${i},'q',this.value)">`:''}<button class="btn" onclick="S['${o}']['${k}'].splice(${i},1);sv();render()">×</button></div>`).join('')}
+<div class="row"><input class="nm" id="a${o}${ci}" placeholder="新增項目"><button class="btn" onclick="la('${o}','${k}','a${o}${ci}')">＋</button></div></details>`}).join('')}${q?'<div class="sm">提示：手提／託運可寫在名稱後方，例如「(託運)」。</div>':''}`}
+function lt(o,k,i,f,v){S[o][k][i][f]=v;sv();if(f=='d')render()}
+function la(o,k,id){const v=$('#'+id).value.trim();if(v){S[o][k].push({t:v,q:'',d:0});sv();render()}}
+function bs(i,f,v){(S.bk[i]=S.bk[i]||{})[f]=v;sv();render()}
+function wb(a,i,lim,l){const v=+a[i]||0,p=Math.min(100,v/lim*100),over=v>lim,near=v>lim*.9;return`<div class="row"><span style="width:76px">${l}</span><input class="q" type="number" step=".1" value="${a[i]??''}" onchange="S.w[wd][${i}]=this.value;sv();render()"><div class="bar nm"><i style="width:${p}%;background:${over?'#F2A497':near?'#F6D27A':'#B9DAA5'}"></i></div><span class="sm" style="width:64px">${over?'超重！':near?'接近上限':v?'正常':''}</span></div>`}
+function wh(){const m=+$('#mah').value,v=+$('#vv').value,w=m*v/1000;$('#whr').textContent=m?w.toFixed(1)+'Wh '+(w<=100?'符合':'不符合(>100Wh)'):'Wh'}
+function ea(){const t=$('#ed').value.trim(),j=+$('#ej').value;if(t&&j){S.ex.push({t,c:$('#ec').value,j});sv();render()}}
+function dl(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+function csv(){dl('kyushu-expenses.csv','\ufeff項目,分類,日圓,臺幣\n'+S.ex.map(e=>[e.t,e.c,e.j,Math.round(e.j*S.rate)].join(',')).join('\n'),'text/csv')}
+function ex(){dl('kyushu-backup.json',JSON.stringify(S),'application/json')}
+function im(el){const f=el.files[0];if(!f)return;f.text().then(t=>{try{S=JSON.parse(t);init();sv();render();toast('已匯入')}catch(e){toast('檔案格式錯誤')}})}
+function rs(){if(!cf){cf=1;render();return}cf=0;S={};init();sv();render()}
+function ics(){const z=d=>new Date(d).toISOString().replace(/[-:]|\.\d{3}/g,'');dl('kyushu-trip.ics','BEGIN:VCALENDAR\nVERSION:2.0\n'+KT.map((k,i)=>`BEGIN:VEVENT\nUID:kz${i}@trip\nDTSTAMP:${z(Date.now())}\nDTSTART:${z(k[0])}\nSUMMARY:${k[1]}（${k[2]}時間）\nBEGIN:VALARM\nTRIGGER:-PT30M\nACTION:DISPLAY\nDESCRIPTION:${k[1]}\nEND:VALARM\nEND:VEVENT`).join('\n')+'\nEND:VCALENDAR','text/calendar')}
+function render(){const N=[['home','首頁'],['days','每日行程'],['stay','航班住宿'],['book','預約待辦'],['pre','出發前清單'],['pack','行李清單'],['more','更多資訊']];
+$('#nav').innerHTML=N.map(n=>`<button class="${n[0]==pg?'on':''}" onclick="go('${n[0]}')">${n[1]}</button>`).join('');
+$('#app').innerHTML=pg=='stay'?`<div class="grid"><div class="card y"><h3>去程 CI116</h3>12/20 TPE 16:25 → FUK 19:35</div><div class="card b"><h3>回程 CI129</h3>12/25 FUK 18:30 → TPE 20:10</div></div>`+stay():P[pg]()}
+document.body.classList.toggle('rm',!!S.rm);render();
+</script></body></html>
